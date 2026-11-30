@@ -271,6 +271,7 @@ header .btn{height:42px;min-width:52px}
      HTML 1. HEADER (logo, language toggle, Student / Teacher buttons)
      ============================================================ -->
 <header class="sticky top-0 z-40 no-print">
+     <img id="logo-img" class="logo-img" alt="Bharat Education Center" width="72" height="72" src="https://fixnefvoznegothpmehu.supabase.co/storage/v1/object/public/bharat%20education/bharat_logo.png">
   <div class="max-w-7xl mx-auto px-3 py-2 flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
     <div class="flex items-center gap-3 shrink-0">
     <img id="logo-img" class="logo-img" alt="Bharat Education Center" width="72" height="72">
@@ -902,10 +903,8 @@ header .btn{height:42px;min-width:52px}
 const CFG = {
   SUPABASE_URL:'https://fixnefvoznegothpmehu.supabase.co',
   SUPABASE_ANON_KEY:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZpeG5lZnZvem5lZ290aHBtZWh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwOTU0MzQsImV4cCI6MjEwNzY3MTQzNH0.zjydOx0wP9KFY1KiP2iaNiis_rGQ-bLPGKleUsXIiFI',
-document.addEventListener('DOMContentLoaded', function () {
-  var logo = document.getElementById('logo-img');
-  if (logo) logo.src = CFG.LOGO;
-});  DEFAULT_PIN:'98732'
+  LOGO:'https://fixnefvoznegothpmehu.supabase.co/storage/v1/object/public/bharat%20education/bharat_logo.png',
+  DEFAULT_PIN:'98732'
 };
 
 const S = {
@@ -3026,8 +3025,11 @@ function boot(){
   S.pin = LS.get('pin', CFG.DEFAULT_PIN);
   initI18n();
   initUI();
+     const logoEl = document.getElementById('logo-img');
+if (logoEl) logoEl.src = CFG.LOGO;
   loadStudent();
   initCloud();
+     
 
   // ?mode=student hides the Teacher button
   if(new URLSearchParams(location.search).get('mode') === 'student') $('#nav-teacher').classList.add('hidden');
